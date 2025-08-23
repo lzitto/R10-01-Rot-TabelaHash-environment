@@ -1,8 +1,12 @@
 package adt.hashtable.closed;
 
+import java.util.LinkedList;
+
 import adt.hashtable.hashfunction.HashFunction;
+import adt.hashtable.hashfunction.HashFunctionClosedAddress;
 import adt.hashtable.hashfunction.HashFunctionClosedAddressMethod;
 import adt.hashtable.hashfunction.HashFunctionFactory;
+import util.Util;
 
 public class HashtableClosedAddressImpl<T> extends
 		AbstractHashtableClosedAddress<T> {
@@ -53,32 +57,70 @@ public class HashtableClosedAddressImpl<T> extends
 	 * prime.
 	 */
 	int getPrimeAbove(int number) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Not implemented yet!");
+		int candidate = number;
+        while (!Util.isPrime(candidate)) {
+            candidate++;
+        }
+        return candidate;
 	}
 
 	@Override
 	public void insert(T element) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Not implemented yet!");
+		 if (element == null) return;
+
+        int index = ((HashFunctionClosedAddress<T>) this.hashFunction).hash(element);
+
+        if (this.table[index] == null) {
+            this.table[index] = new LinkedList<T>();
+        }
+
+        LinkedList<T> bucket = (LinkedList<T>) this.table[index];
+
+        if (!bucket.contains(element)) {
+            if (!bucket.isEmpty()) {
+                this.COLLISIONS++;
+            }
+            bucket.add(element);
+            this.elements++;
+        }
 	}
 
 	@Override
 	public void remove(T element) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Not implemented yet!");
+		if (element == null) return;
+
+        int index = ((HashFunctionClosedAddress<T>) this.hashFunction).hash(element);
+
+        LinkedList<T> bucket = (LinkedList<T>) this.table[index];
+        if (bucket != null && bucket.remove(element)) {
+            this.elements--;
+        }
 	}
 
 	@Override
 	public T search(T element) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Not implemented yet!");
+		if (element == null) return null;
+
+        int index = ((HashFunctionClosedAddress<T>) this.hashFunction).hash(element);
+
+        LinkedList<T> bucket = (LinkedList<T>) this.table[index];
+        if (bucket != null && bucket.contains(element)) {
+            return element;
+        }
+        return null;
 	}
 
 	@Override
 	public int indexOf(T element) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Not implemented yet!");
+		if (element == null) return -1;
+
+        int index = ((HashFunctionClosedAddress<T>) this.hashFunction).hash(element);
+
+        LinkedList<T> bucket = (LinkedList<T>) this.table[index];
+        if (bucket != null && bucket.contains(element)) {
+            return index;
+        }
+        return -1;
 	}
 
 }

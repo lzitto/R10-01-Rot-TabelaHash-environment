@@ -5,5 +5,5 @@ package adt.hashtable.hashfunction;
  * calculate indexes in the internal array.
  */
 public interface HashFunction<T> {
-
+    
 }
